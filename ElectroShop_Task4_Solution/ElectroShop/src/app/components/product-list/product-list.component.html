@@ -1,0 +1,114 @@
+<section class="products-section" id="products">
+  <div class="section-heading">
+    <div><div class="section-kicker">OUR COLLECTION</div><h2>Find your next <span>favorite.</span></h2></div>
+    <p>Good technology. Great prices.<br>Everything you need, in one place.</p>
+  </div>
+
+  <div class="product-count"><span>POPULAR PICKS</span><span>{{ products.length }} products <b>·</b> Updated today</span></div>
+
+  <!-- PART 2: @for displays all products -->
+  <div class="products-grid">
+    @for (product of products; track product.id) {
+      <!-- PART 5: ngClass applies more than one class when needed -->
+      <article class="product-card" [ngClass]="{
+        'discount-card': product.discount > 0,
+        'available-card': product.isAvailable,
+        'unavailable-card': !product.isAvailable,
+        'premium-card': product.price > 500
+      }">
+        <div class="product-image">
+          <img [src]="product.image" [alt]="product.name">
+          @if (product.discount > 0) {
+            <span class="discount-badge">-{{ product.discount }}%</span>
+          }
+          @if (product.price > 500) {
+            <span class="premium-badge">PREMIUM</span>
+          }
+        </div>
+        <div class="product-info">
+          <div class="product-category">{{ product.category }}</div>
+          <h3>{{ product.name }}</h3>
+          <!-- PART 6: ngStyle changes price color and font size -->
+          <div class="price" [ngStyle]="{
+            'color': product.discount > 0 ? '#e04444' : '#101828',
+            'font-size': product.price > 500 ? '22px' : '19px'
+          }">{{ product.price }} <small>JD</small></div>
+
+          <!-- PART 3: @if and @else conditions -->
+          <div class="product-status">
+            @if (product.isAvailable) {
+              <span class="available-text"><i></i> Available</span>
+            } @else {
+              <span class="unavailable-text"><i></i> Out of Stock</span>
+            }
+          </div>
+          <div class="offer-text">
+            @if (product.discount > 0) {
+              <span>✦ Special Offer</span>
+            } @else {
+              <span class="no-discount">No Discount</span>
+            }
+          </div>
+          @if (product.price > 500) {
+            <div class="premium-text">★ Premium Product</div>
+          }
+          @if (product.isAvailable) {
+            <button class="buy-button" (click)="buyProduct(product.name)">Buy Now <span>→</span></button>
+          } @else {
+            <button class="buy-button disabled-button" disabled>Unavailable</button>
+          }
+        </div>
+      </article>
+    } @empty {
+      <p>No products found.</p>
+    }
+  </div>
+</section>
+
+<!-- PART 4: Order status using @switch -->
+<section class="extra-sections">
+  <div class="info-panel order-panel">
+    <div class="section-kicker">ORDER TRACKING</div>
+    <h2>Your order status</h2>
+    <div class="order-status-value">{{ orderStatus }}</div>
+    @switch (orderStatus) {
+      @case ('Pending') {
+        <p>Your order is waiting for confirmation.</p>
+      }
+      @case ('Processing') {
+        <p>Your order is being prepared.</p>
+      }
+      @case ('Shipped') {
+        <p>Your order has been shipped.</p>
+      }
+      @case ('Delivered') {
+        <p>Your order has been delivered.</p>
+      }
+      @default {
+        <p>Unknown Order Status.</p>
+      }
+    }
+    <div class="edit-hint">To test: change <code>orderStatus</code> in product-list.component.ts</div>
+  </div>
+
+  <!-- PART 7: Product categories and conditional messages -->
+  <div class="info-panel category-panel" id="categories">
+    <div class="section-kicker">BROWSE BY TYPE</div>
+    <h2>Product categories</h2>
+    <div class="category-list">
+      <span [class.selected]="selectedCategory === 'All Products'">All Products</span>
+      <span [class.selected]="selectedCategory === 'Electronics'">Electronics</span>
+      <span [class.selected]="selectedCategory === 'Accessories'">Accessories</span>
+    </div>
+    @if (selectedCategory === 'All Products') {
+      <p class="category-message">Showing all products in our store.</p>
+    } @else if (selectedCategory === 'Electronics') {
+      <p class="category-message">Explore our latest electronic devices.</p>
+    } @else if (selectedCategory === 'Accessories') {
+      <p class="category-message">Discover useful accessories for your devices.</p>
+    } @else {
+      <p class="category-message">Please select a valid category.</p>
+    }
+    <div class="edit-hint">To test: change <code>selectedCategory</code> in product-list.component.ts</div>
+  </div>
+</section>

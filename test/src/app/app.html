@@ -1,0 +1,56 @@
+<h1>My Store</h1>
+
+<!-- If and Else -->
+
+@if (isOpen) {
+  <h2>Store Is Open</h2>
+}
+@else {
+  <h2>Store Is Closed</h2>
+}
+
+<hr>
+
+<!-- For -->
+
+<h2>Products</h2>
+
+@for (product of products; track product.id) {
+
+  <div>
+
+    <h3>{{ product.name }}</h3>
+
+    <p>{{ product.price }} $</p>
+
+    <!-- Switch -->
+
+    @switch (product.status) {
+
+      @case ("Available") {
+        <p [ngClass]="'available'">
+          Available
+        </p>
+      }
+
+      @case ("OutOfStock") {
+        <p [ngClass]="'unavailable'">
+          Out Of Stock
+        </p>
+      }
+
+    }
+
+    <!-- ngStyle -->
+
+    <p [ngStyle]="{
+      'font-size': '20px'
+    }">
+      Product Information
+    </p>
+
+  </div>
+
+  <hr>
+
+}

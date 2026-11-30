@@ -1,0 +1,19 @@
+.card
+{
+    width:400px
+}
+
+.price
+{
+    color: orange;
+}
+
+.green
+{
+    background-color: green;
+}
+
+.red
+{
+    background-color: red;
+}

@@ -1,0 +1,4 @@
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:#fff; color:#101828; font-family:'DM Sans',Arial,sans-serif; }
+button { font-family:inherit; }

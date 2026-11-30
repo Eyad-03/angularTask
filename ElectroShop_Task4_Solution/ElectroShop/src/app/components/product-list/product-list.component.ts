@@ -7,7 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './product-list.component.css'
 })
 export class ProductListComponent {
-  // PART 1: Product data
   products = [
     { id: 1, name: 'Laptop', price: 850, category: 'Electronics', isAvailable: true, discount: 15, image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80' },
     { id: 2, name: 'Smartphone', price: 450, category: 'Electronics', isAvailable: true, discount: 0, image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80' },
@@ -19,10 +18,8 @@ export class ProductListComponent {
     { id: 8, name: 'Monitor', price: 220, category: 'Electronics', isAvailable: false, discount: 0, image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=80' }
   ];
 
-  // PART 4: Change this value to test @switch
   orderStatus = 'Shipped';
 
-  // PART 7: Change this value to test the category messages
   selectedCategory = 'All Products';
 
   buyProduct(productName: string) {

@@ -9,16 +9,10 @@
 <app-footer></app-footer>
 
 
-  <app-product-details-component'
-
-    [productName]="productName()"
-
-    [description]="productDescription()"
-
-    [price]="productPrice()"
-
-    [isAvailable]="productAvailability()"
-
-    (addToCart)="receiveProduct($event)"
-
-  />
+<app-product-details
+  [productName]="productName()"
+  [description]="productDescription()"
+  [price]="productPrice()"
+  [isAvailable]="productAvailability()"
+  (addToCart)="receiveProduct($event)"
+></app-product-details>

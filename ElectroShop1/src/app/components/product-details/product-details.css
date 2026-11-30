@@ -1,0 +1,21 @@
+.details {
+  text-align: center;
+  padding: 30px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.details img {
+  width: 250px;
+  height: 200px;
+  object-fit: contain;
+}
+
+button {
+  background: #202938;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}

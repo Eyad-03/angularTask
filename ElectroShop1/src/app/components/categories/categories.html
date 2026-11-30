@@ -1,0 +1,15 @@
+<h1>Product Categories</h1>
+
+<div *ngIf="loading">
+  <h3>Loading Categories...</h3>
+</div>
+
+<div *ngIf="!loading" class="categories">
+
+  <div class="card" *ngFor="let category of categories">
+
+    <h2>{{ category.name }}</h2>
+
+  </div>
+
+</div>

@@ -1,0 +1,72 @@
+
+<div class="container mt-4">
+
+  <h2>All Products</h2>
+
+  <div class="row">
+
+    @for (product of products; track product.id) {
+
+      <div class="col-md-4 mb-4">
+
+        <div class="card h-100"
+             [ngClass]="product.isAvailable ? 'available' : 'unavailable'">
+
+          <img [src]="product.image" class="card-img-top">
+
+          <div class="card-body">
+
+            <h5>{{ product.name | uppercase }}</h5>
+
+            <p>Category: {{ product.category | titlecase }}</p>
+
+            <p>
+              {{ product.description | slice:0:40 }}...
+            </p>
+
+            <p>
+              Price: {{ product.price | currency:'JOD' }}
+            </p>
+
+            <p>
+              Discount: {{ product.discount | percent }}
+            </p>
+
+            <p>
+              Price with DecimalPipe:
+              {{ product.price | number:'1.2-2' }}
+            </p>
+
+            @if (product.isAvailable) {
+              <span class="text-success">Available</span>
+            }
+            @else {
+              <span class="text-danger">Out of Stock</span>
+            }
+
+            @if (product.discount > 0) {
+              <div
+                class="mt-2 p-2 rounded text-white"
+                [ngStyle]="{
+                  'background-color':
+                    product.discount >= 0.20 ? 'red' : 'orange'
+                }">
+                Special Offer!
+              </div>
+            }
+
+            <a
+              class="btn btn-primary mt-3"
+              [routerLink]="['/products', product.id]">
+              View Details
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+</div>

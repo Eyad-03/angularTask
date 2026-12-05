@@ -1,0 +1,51 @@
+
+<div class="container mt-4">
+
+  <h2 class="mb-4">Special Offers</h2>
+
+  @if (products.length > 0) {
+
+    <div class="row">
+
+      @for (product of products | slice:0:6; track product.id) {
+
+        <div class="col-md-4 mb-4">
+
+          <div class="card h-100">
+
+            <img [src]="product.image" class="card-img-top">
+
+            <div class="card-body">
+
+              <h5>{{ product.name }}</h5>
+
+              <p>
+                Original Price:
+                {{ product.price | currency:'JOD' }}
+              </p>
+
+              <p class="text-danger">
+                Discount: {{ product.discount | percent }}
+              </p>
+
+              <h5 class="text-success">
+                Final Price:
+                {{ getFinalPrice(product) | currency:'JOD' }}
+              </h5>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+  @else {
+    <p>No special offers available.</p>
+  }
+
+</div>

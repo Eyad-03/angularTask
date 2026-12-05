@@ -1,0 +1,76 @@
+
+<div class="container mt-4">
+
+  <div class="text-center bg-light p-5 rounded">
+    <h1>{{ 'welcome to electroshop' | titlecase }}</h1>
+
+    <p>
+      Discover the best electronic products at great prices.
+    </p>
+  </div>
+
+  <h2 class="mt-4">Featured Products</h2>
+
+  <div class="row">
+
+    @for (product of products | slice:0:4; track product.id) {
+
+      <div class="col-md-3 mb-3">
+
+        <div class="card h-100">
+
+          <img [src]="product.image" class="card-img-top">
+
+          <div class="card-body">
+
+            <h5>{{ product.name }}</h5>
+
+            <p>{{ product.price | currency:'JOD' }}</p>
+
+            <p>
+              Discount: {{ product.discount | percent }}
+            </p>
+
+            <a
+              class="btn btn-primary"
+              [routerLink]="['/products', product.id]">
+              View Details
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+  <h2 class="mt-4">Shopping Statistics</h2>
+
+  <div class="row text-center">
+
+    <div class="col-md-4">
+      <div class="bg-primary text-white p-4 rounded">
+        <h3>{{ products.length }}</h3>
+        <p>Total Products</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="bg-success text-white p-4 rounded">
+        <h3>{{ availableCount }}</h3>
+        <p>Available Products</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="bg-warning p-4 rounded">
+        <h3>{{ discountedCount }}</h3>
+        <p>Discounted Products</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>

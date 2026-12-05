@@ -1,0 +1,99 @@
+
+<div class="container mt-4">
+
+  <h2>Explore Categories</h2>
+
+  <div class="d-flex flex-wrap gap-2 mb-4">
+
+    @for (category of categories; track category) {
+
+      <button
+        class="btn"
+        [ngClass]="selectedCategory === category
+          ? 'btn-primary'
+          : 'btn-outline-primary'"
+        (click)="selectCategory(category)">
+
+        {{ category | titlecase }}
+
+        ({{ getCategoryCount(category) }})
+
+      </button>
+
+    }
+
+  </div>
+
+  @if (selectedCategory) {
+
+    <h3>{{ selectedCategory | titlecase }}</h3>
+
+    @switch (selectedCategory) {
+
+      @case ('Laptops') {
+        <p>Explore our latest electronic devices.</p>
+      }
+
+      @case ('Smartphones') {
+        <p>Discover our latest smartphones.</p>
+      }
+
+      @case ('Gaming') {
+        <p>Discover gaming products.</p>
+      }
+
+      @case ('Accessories') {
+        <p>Find accessories for your devices.</p>
+      }
+
+      @case ('Home Appliances') {
+        <p>Explore home appliances.</p>
+      }
+
+      @default {
+        <p>Explore our products.</p>
+      }
+
+    }
+
+    @if (filteredProducts.length > 0) {
+
+      <div class="row">
+
+        @for (product of filteredProducts; track product.id) {
+
+          <div class="col-md-4 mb-3">
+
+            <div class="card p-3">
+
+              <img [src]="product.image" class="card-img-top">
+
+              <h5>{{ product.name }}</h5>
+
+              <p>{{ product.price | currency:'JOD' }}</p>
+
+              <a
+                class="btn btn-primary"
+                [routerLink]="['/products', product.id]">
+                View Details
+              </a>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+    @else {
+      <p>No products available in this category.</p>
+    }
+
+  }
+  @else {
+    <p>Please select a category.</p>
+  }
+
+</div>

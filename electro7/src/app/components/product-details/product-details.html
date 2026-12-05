@@ -1,0 +1,71 @@
+
+<div class="container mt-5">
+
+  @if (product) {
+
+    <div class="card p-4">
+
+      <div class="row">
+
+        <div class="col-md-5">
+          <img
+            [src]="product.image"
+            class="img-fluid">
+        </div>
+
+        <div class="col-md-7">
+
+          <h2>{{ product.name | titlecase }}</h2>
+
+          <p>{{ product.description | slice:0:100 }}</p>
+
+          <p>
+            Category: {{ product.category | titlecase }}
+          </p>
+
+          <p>
+            Original Price:
+            {{ product.price | currency:'JOD' }}
+          </p>
+
+          <p>
+            Discount:
+            {{ product.discount | percent }}
+          </p>
+
+          <h4 class="text-success">
+            Final Price: {{ finalPrice | currency:'JOD' }}
+          </h4>
+
+          <p>
+            Final Price with DecimalPipe:
+            {{ finalPrice | number:'1.2-2' }}
+          </p>
+
+          @if (product.isAvailable) {
+            <p class="text-success">Available</p>
+          }
+          @else {
+            <p class="text-danger">Out of Stock</p>
+          }
+
+          <button class="btn btn-secondary" (click)="goBack()">
+            Back to Products
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+  @else {
+    <h3>Product Not Found</h3>
+
+    <button class="btn btn-primary" (click)="goBack()">
+      Back to Products
+    </button>
+  }
+
+</div>

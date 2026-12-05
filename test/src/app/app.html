@@ -1,56 +1,23 @@
-<h1>My Store</h1>
+<h2>{{ name | uppercase }}</h2>
 
-<!-- If and Else -->
+<h2>{{ name | lowercase }}</h2>
 
-@if (isOpen) {
-  <h2>Store Is Open</h2>
-}
-@else {
-  <h2>Store Is Closed</h2>
-}
+<h2>{{ name | titlecase }}</h2>
 
-<hr>
+<h2>{{ price | currency:'USD' }}</h2>
 
-<!-- For -->
+<h2>{{ price | number:'1.2-2' }}</h2>
 
-<h2>Products</h2>
+<!--  1250.567 -->
 
-@for (product of products; track product.id) {
+<h2>{{ discount | percent }}</h2>
 
-  <div>
+<h2>{{ name | slice:0:7 }}</h2>
 
-    <h3>{{ product.name }}</h3>
+<h3>First Three Numbers:</h3>
 
-    <p>{{ product.price }} $</p>
-
-    <!-- Switch -->
-
-    @switch (product.status) {
-
-      @case ("Available") {
-        <p [ngClass]="'available'">
-          Available
-        </p>
-      }
-
-      @case ("OutOfStock") {
-        <p [ngClass]="'unavailable'">
-          Out Of Stock
-        </p>
-      }
-
-    }
-
-    <!-- ngStyle -->
-
-    <p [ngStyle]="{
-      'font-size': '20px'
-    }">
-      Product Information
-    </p>
-
-  </div>
-
-  <hr>
-
-}
+<ul>
+  <li *ngFor="let num of numbers | slice:0:3">
+    {{ num }}
+  </li>
+</ul>

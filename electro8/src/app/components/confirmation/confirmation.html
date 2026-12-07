@@ -1,0 +1,41 @@
+<div class="container" *ngIf="order">
+
+  <h1>Order Successfully Placed!</h1>
+
+  <h2>Order ID: {{ order.orderId }}</h2>
+
+  <p>Customer: {{ order.customerName }}</p>
+
+  <p>Email: {{ order.email }}</p>
+
+  <p>Phone: {{ order.phone }}</p>
+
+  <p>Address: {{ order.address }}</p>
+
+  <h3>Products:</h3>
+
+  <div *ngFor="let item of order.items">
+
+    <p>
+      {{ item.title }}
+      × {{ item.quantity }}
+      = ${{ item.price * item.quantity }}
+    </p>
+
+  </div>
+
+  <h2>Total: ${{ order.total }}</h2>
+
+  <a routerLink="/products">
+    Back To Store
+  </a>
+
+</div>
+
+<div class="container" *ngIf="!order">
+
+  <h2>No order information found.</h2>
+
+  <a routerLink="/products">Back To Store</a>
+
+</div>

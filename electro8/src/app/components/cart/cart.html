@@ -1,0 +1,62 @@
+<div class="container">
+
+  <h1>Shopping Cart</h1>
+
+  @if (items.length === 0) {
+
+    <p>Your cart is empty.</p>
+
+    <a routerLink="/products">
+      Continue Shopping
+    </a>
+
+  } @else {
+
+    @for (item of items; track item.product.id) {
+
+      <div class="cart-item">
+
+        <img [src]="item.product.thumbnail">
+
+        <div>
+
+          <h3>{{ item.product.title }}</h3>
+
+          <p>Price: ${{ item.product.price }}</p>
+
+          <p>
+            Subtotal:
+            ${{ item.product.price * item.quantity | number:'1.2-2' }}
+          </p>
+
+        </div>
+
+        <button (click)="decrease(item.product.id)">
+          -
+        </button>
+
+        {{ item.quantity }}
+
+        <button (click)="increase(item.product.id)">
+          +
+        </button>
+
+        <button (click)="remove(item.product.id)">
+          Remove
+        </button>
+
+      </div>
+
+    }
+
+    <h2>
+      Total: ${{ total | number:'1.2-2' }}
+    </h2>
+
+    <a routerLink="/checkout">
+      Checkout
+    </a>
+
+  }
+
+</div>

@@ -1,0 +1,86 @@
+<div class="container">
+
+  <h1>Electronics Store</h1>
+
+  <p>Find the best electronics for you</p>
+
+  <!-- Categories -->
+
+  <div class="categories">
+
+    @for (category of categories; track category) {
+
+      <button
+        (click)="filterProducts(category)"
+      >
+
+        {{ category }}
+
+      </button>
+
+    }
+
+  </div>
+
+
+
+
+
+    <!-- Products -->
+
+    <div class="products-grid">
+
+      @for (product of filteredProducts; track product.id) {
+
+        <div class="product-card">
+
+          <img
+            [src]="product.thumbnail"
+            [alt]="product.title">
+
+          <div class="card-content">
+
+            <p>{{ product.category }}</p>
+
+            <h3>{{ product.title }}</h3>
+
+            <p>Brand: {{ product.brand }}</p>
+
+            <p>⭐ {{ product.rating }}</p>
+
+            <h3>
+              ${{ getDiscountedPrice(product) | number:'1.2-2' }}
+            </h3>
+
+            @if (product.discountPercentage > 0) {
+
+              <p>
+                <del>${{ product.price }}</del>
+                {{ product.discountPercentage }}% OFF
+              </p>
+
+            }
+
+            <a [routerLink]="['/product', product.id]">
+              Details
+            </a>
+
+            <button (click)="addToCart(product)">
+              Add To Cart
+            </button>
+
+          </div>
+
+        </div>
+
+      } @empty {
+
+        <p>No products found.</p>
+
+      }
+
+    </div>
+
+  
+
+</div>

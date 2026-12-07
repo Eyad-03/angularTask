@@ -1,0 +1,29 @@
+<div class="container">
+
+  <h1>Special Offers</h1>
+
+  <div class="products-grid">
+
+    <div class="product-card" *ngFor="let product of offers">
+
+      <img [src]="product.thumbnail">
+
+      <h3>{{ product.title }}</h3>
+
+      <del>${{ product.price }}</del>
+
+      <h3>
+        ${{ discountedPrice(product) | number:'1.2-2' }}
+      </h3>
+
+      <p>{{ product.discountPercentage }}% OFF</p>
+
+      <button (click)="addToCart(product)">
+        Add To Cart
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

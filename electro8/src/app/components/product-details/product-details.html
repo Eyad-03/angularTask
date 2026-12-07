@@ -1,0 +1,41 @@
+@if (product) {
+
+  <div class="details container">
+
+    <img
+      [src]="product.thumbnail"
+      [alt]="product.title">
+
+    <div>
+
+      <h1>{{ product.title }}</h1>
+
+      <p>{{ product.description }}</p>
+
+      <p>Brand: {{ product.brand }}</p>
+
+      <p>Category: {{ product.category }}</p>
+
+      <p>Rating: ⭐ {{ product.rating }}</p>
+
+      <p>Stock: {{ product.stock }}</p>
+
+      <p>Original Price: ${{ product.price }}</p>
+
+      <p>
+        Discount: {{ product.discountPercentage }}%
+      </p>
+
+      <button (click)="addToCart()">
+        Add To Cart
+      </button>
+
+    </div>
+
+  </div>
+
+} @else {
+
+  <p>Loading product...</p>
+
+}
